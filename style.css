@@ -1,0 +1,104 @@
+
+:root {
+  --bg: rgba(0, 0, 0, 0.8);
+  --text: #00eaff;
+  --cell: #222;
+  --hover: #333;
+  --btn-bg: #00eaff;
+  --btn-text: #000;
+}
+
+.light-theme {
+  --bg: rgba(255, 255, 255, 0.85);
+  --text: #111;
+  --cell: #fff;
+  --hover: #ddd;
+  --btn-bg: #222;
+  --btn-text: #fff;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+.background {
+  background: url('https://images.unsplash.com/photo-1581092795360-3d2c8c94f7db?auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+  filter: brightness(0.2);
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  z-index: -1;
+}
+
+.container {
+  text-align: center;
+  z-index: 1;
+}
+
+h1 {
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+}
+
+.controls {
+  margin-bottom: 15px;
+}
+
+.controls select,
+.controls button {
+  margin: 5px;
+  padding: 8px 10px;
+  font-size: 1rem;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 100px);
+  gap: 10px;
+  justify-content: center;
+}
+
+.cell {
+  width: 100px;
+  height: 100px;
+  background-color: var(--cell);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  cursor: pointer;
+  border: 2px solid var(--hover);
+  transition: background-color 0.3s;
+}
+
+.cell:hover {
+  background-color: var(--hover);
+}
+
+#statusText {
+  margin-top: 20px;
+  font-size: 1.4rem;
+}
+
+#restartBtn, #themeToggle {
+  margin: 10px 5px;
+  padding: 10px 20px;
+  font-size: 1rem;
+  background-color: var(--btn-bg);
+  color: var(--btn-text);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
